@@ -100,7 +100,7 @@ function delete_upstream_files() {
 }
 
 /**
- * Replaces the last two "Need Help?" items in the settings sidebar: the support forum and the development version.
+ * Rewrites the settings sidebar: replaces the last two "Need Help?" items (the support forum and the development version), and removes "Rate This Plugin".
  * Runs after the name and link rules, so it matches the rebranded text.
  */
 function rewrite_need_help() {
@@ -139,6 +139,11 @@ PHP;
 	// From the support forum item to the end of the list: items 3 and 4.
 	$pattern  = '~\t<li>\n\t\t<\?php\n\t\t\techo wp_kses_post\(\n\t\t\t\tsprintf\(\n\t\t\t\t\t/\* translators: %1\$s is the URL for the support forum\. \*/.*?\t</ol>~s';
 	$contents = replace_regex( $pattern, str_replace( '$', '\$', $issue_item ), $contents, 1, 'the "Need Help?" items' );
+
+	// Remove "Rate This Plugin". The fork is not in a plugin directory with ratings.
+	$rate_pattern = "#\t<h4><\?php esc_html_e\( 'Rate This Plugin', '[^']+' \); \?></h4>\n\t<p>.*?</p>\n#s";
+	$contents     = replace_regex( $rate_pattern, '', $contents, 1, 'the "Rate This Plugin" section' );
+
 	write_file( $file, $contents );
 }
 

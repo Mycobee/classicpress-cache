@@ -884,8 +884,6 @@ table.wpsc-settings-table {
 		?>
 	</li>
 	</ol>
-	<h4><?php esc_html_e( 'Rate This Plugin', 'classicpress-cache' ); ?></h4>
-	<p><?php printf( __( 'Please <a href="%s">rate us</a> and give feedback.', 'classicpress-cache' ), 'https://github.com/Mycobee/classicpress-cache' ); ?></p>
 
 	<?php
 	if ( isset( $wp_supercache_cache_list ) && $wp_supercache_cache_list ) {
