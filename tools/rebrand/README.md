@@ -1,8 +1,8 @@
-# Classic Cache
+# ClassicPress Cache
 
 A fast static page cache for ClassicPress.
 
-Classic Cache is a fork of [WP Super Cache](https://github.com/Automattic/wp-super-cache) by Automattic and Donncha Ó Caoimh, made for ClassicPress.
+ClassicPress Cache is a fork of [WP Super Cache](https://github.com/Automattic/wp-super-cache) by Automattic and Donncha Ó Caoimh, made for ClassicPress.
 It removes the Jetpack and Jetpack Boost integration and promotions, and fixes ClassicPress compatibility.
 Internal names, settings and cache files are the same as in WP Super Cache.
 
@@ -10,9 +10,9 @@ Version: {{VERSION}}
 
 ## Install
 
-1. Download the zip from the [releases](https://github.com/Mycobee/classic-cache/releases).
+1. Download the zip from the [releases](https://github.com/Mycobee/classicpress-cache/releases).
 2. In ClassicPress, go to Plugins > Add New > Upload Plugin, and upload the zip.
-3. Activate the plugin, then go to Settings > Classic Cache.
+3. Activate the plugin, then go to Settings > ClassicPress Cache.
 
 Deactivate and delete WP Super Cache first, if the site uses it.
 
