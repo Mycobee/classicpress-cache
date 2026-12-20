@@ -19,8 +19,8 @@ const NEW_NAME    = 'ClassicPress Cache';
 const NEW_SLUG    = 'classicpress-cache';
 const REPO_URL    = 'https://github.com/Mycobee/classicpress-cache';
 const README_URL  = REPO_URL . '/blob/classicpress/readme.txt';
-const AUTHOR      = 'Ouzel Software';
-const AUTHOR_URI  = 'https://ouzelsoftware.com';
+const AUTHOR      = 'Rob Stringer';
+const AUTHOR_URI  = 'https://github.com/Mycobee';
 const DESCRIPTION = 'A fast static page cache for ClassicPress. A fork of WP Super Cache.';
 
 // Upstream files and folders that do not belong in the fork.

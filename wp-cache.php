@@ -4,8 +4,8 @@
  * Plugin URI: https://github.com/Mycobee/classicpress-cache
  * Description: A fast static page cache for ClassicPress. A fork of WP Super Cache.
  * Version: 3.1.5
- * Author: Ouzel Software
- * Author URI: https://ouzelsoftware.com
+ * Author: Rob Stringer
+ * Author URI: https://github.com/Mycobee
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Update URI: https://github.com/Mycobee/classicpress-cache
