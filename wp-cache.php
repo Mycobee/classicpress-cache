@@ -1,15 +1,14 @@
 <?php
 /*
- * Plugin Name: Classic Cache
- * Plugin URI: https://github.com/Mycobee/classic-cache
- * Description: A fast static page cache for ClassicPress. A fork of WP Super Cache.
+ * Plugin Name: WP Super Cache
+ * Plugin URI: https://wordpress.org/plugins/wp-super-cache/
+ * Description: Very fast caching plugin for WordPress.
  * Version: 3.1.5
- * Author: Ouzel Software
- * Author URI: https://ouzelsoftware.com
+ * Author: Automattic
+ * Author URI: https://automattic.com/
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
- * Update URI: https://github.com/Mycobee/classic-cache
- * Text Domain: classic-cache
+ * Text Domain: wp-super-cache
  */
 
 /*
@@ -162,7 +161,7 @@ if ( class_exists( 'WP_REST_Controller' ) ) {
 
 function wp_super_cache_init_action() {
 
-	load_plugin_textdomain( 'classic-cache', false, basename( __DIR__ ) . '/languages' );
+	load_plugin_textdomain( 'wp-super-cache', false, basename( __DIR__ ) . '/languages' );
 
 	wpsc_register_post_hooks();
 }
