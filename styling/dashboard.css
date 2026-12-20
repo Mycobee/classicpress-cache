@@ -33,10 +33,6 @@
 	background-color: var(--jp-white);
 }
 
-#wpbody-content {
-	padding-bottom: 0;
-}
-
 #wpsc-dashboard {
 
 	/* Remove default wp-admin spacing */

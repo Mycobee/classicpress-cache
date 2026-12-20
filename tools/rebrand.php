@@ -172,6 +172,12 @@ function remove_logos() {
 	$contents = replace_regex( '~\n\t*<div class="automattic-airline">\s*<img[^\n]*/>\s*</div>~', '', $contents, 1, 'Automattic footer logo' );
 	$contents = replace_regex( '~\n\t*<img class="wpsc-icon" src="[^\n]*super-cache-icon\.png[^\n]*/>~', '', $contents, 2, 'plugin icon' );
 	write_file( 'inc/admin-ui.php', $contents );
+
+	// Upstream removes the admin's bottom space and relies on the 45px footer logo to keep the page above the
+	// admin footer. Without the logo, the page runs into the admin footer, so keep the default bottom space.
+	$css = read_file( 'styling/dashboard.css' );
+	$css = replace_regex( "~\n#wpbody-content \{\n\tpadding-bottom: 0;\n\}\n~", '', $css, 1, 'admin bottom space override' );
+	write_file( 'styling/dashboard.css', $css );
 }
 
 /**
