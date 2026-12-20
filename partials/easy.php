@@ -1,6 +1,5 @@
 <div class="wpsc-settings-inner">
 <?php
-global $wpsc_promo_links;
 echo '<div class="wpsc-card">';
 echo '<form name="wp_manager" action="' . esc_url_raw( add_query_arg( 'tab', 'easy', $admin_url ) ) . '" method="post">';
 echo '<input type="hidden" name="action" value="easysetup" />';
