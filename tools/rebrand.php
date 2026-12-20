@@ -1,6 +1,6 @@
 <?php
 /**
- * Rebrand WP Super Cache as Classic Cache.
+ * Rebrand WP Super Cache as ClassicPress Cache.
  *
  * Usage, from the repo root: php tools/rebrand.php
  *
@@ -15,9 +15,9 @@
  * An error means that upstream changed something, and the rule needs a manual update.
  */
 
-const NEW_NAME    = 'Classic Cache';
-const NEW_SLUG    = 'classic-cache';
-const REPO_URL    = 'https://github.com/Mycobee/classic-cache';
+const NEW_NAME    = 'ClassicPress Cache';
+const NEW_SLUG    = 'classicpress-cache';
+const REPO_URL    = 'https://github.com/Mycobee/classicpress-cache';
 const README_URL  = REPO_URL . '/blob/classicpress/readme.txt';
 const AUTHOR      = 'Ouzel Software';
 const AUTHOR_URI  = 'https://ouzelsoftware.com';
