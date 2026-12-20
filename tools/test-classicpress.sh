@@ -13,8 +13,8 @@ readonly CP_REPO="https://github.com/ClassicPress/ClassicPress.git"
 readonly PLUGIN_DIR="${PLUGIN_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 readonly WORK_DIR="$(mktemp -d)"
 readonly CP_DIR="$WORK_DIR/classicpress"
-readonly NETWORK="classic-cache-test-$$"
-readonly DB_CONTAINER="classic-cache-test-db-$$"
+readonly NETWORK="classicpress-cache-test-$$"
+readonly DB_CONTAINER="classicpress-cache-test-db-$$"
 readonly DB_PASSWORD="password"
 readonly DB_NAME="classicpress_tests"
 
@@ -46,7 +46,7 @@ define( 'DB_COLLATE', '' );
 \$table_prefix = 'cptests_';
 define( 'WP_TESTS_DOMAIN', 'example.org' );
 define( 'WP_TESTS_EMAIL', 'admin@example.org' );
-define( 'WP_TESTS_TITLE', 'Classic Cache Tests' );
+define( 'WP_TESTS_TITLE', 'ClassicPress Cache Tests' );
 define( 'WP_PHP_BINARY', 'php' );
 define( 'WPLANG', '' );
 // A cache site sets this in wp-config.php. AdminTabsRenderTest needs it.
