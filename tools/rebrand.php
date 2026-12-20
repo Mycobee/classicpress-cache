@@ -77,6 +77,7 @@ function main() {
 		rebrand_file( $file );
 	}
 	check_rule_counts();
+	rewrite_need_help();
 	rewrite_plugin_header();
 	rewrite_readme();
 	write_github_readme();
@@ -96,6 +97,49 @@ function delete_upstream_files() {
 			delete_path( $path );
 		}
 	}
+}
+
+/**
+ * Replaces the last two "Need Help?" items in the settings sidebar: the support forum and the development version.
+ * Runs after the name and link rules, so it matches the rebranded text.
+ */
+function rewrite_need_help() {
+	$file     = 'inc/admin-ui.php';
+	$contents = read_file( $file );
+	$domain   = NEW_SLUG;
+	$issues   = REPO_URL . '/issues';
+	$zulip    = 'https://classicpress.zulipchat.com';
+
+	$issue_item = <<<PHP
+	<li>
+		<?php
+			echo wp_kses_post(
+				sprintf(
+					/* translators: %s is the URL for the GitHub issues. */
+					__( 'Found a problem? <a href="%s">File an issue on GitHub</a>.', '$domain' ),
+					'$issues'
+				)
+			);
+		?>
+	</li>
+	<li>
+		<?php
+			echo wp_kses_post(
+				sprintf(
+					/* translators: %s is the URL for the ClassicPress Zulip. */
+					__( 'Ping <strong>@rob</strong> on the <a href="%s">ClassicPress Zulip</a>.', '$domain' ),
+					'$zulip'
+				)
+			);
+		?>
+	</li>
+	</ol>
+PHP;
+
+	// From the support forum item to the end of the list: items 3 and 4.
+	$pattern  = '~\t<li>\n\t\t<\?php\n\t\t\techo wp_kses_post\(\n\t\t\t\tsprintf\(\n\t\t\t\t\t/\* translators: %1\$s is the URL for the support forum\. \*/.*?\t</ol>~s';
+	$contents = replace_regex( $pattern, str_replace( '$', '\$', $issue_item ), $contents, 1, 'the "Need Help?" items' );
+	write_file( $file, $contents );
 }
 
 function rewrite_plugin_header() {

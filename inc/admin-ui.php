@@ -865,14 +865,24 @@ table.wpsc-settings-table {
 		<?php
 			echo wp_kses_post(
 				sprintf(
-					/* translators: %1$s is the URL for the support forum. */
-					__( 'Visit the <a href="%1$s">support forum</a>.', 'classicpress-cache' ),
+					/* translators: %s is the URL for the GitHub issues. */
+					__( 'Found a problem? <a href="%s">File an issue on GitHub</a>.', 'classicpress-cache' ),
 					'https://github.com/Mycobee/classicpress-cache/issues'
 				)
 			);
 		?>
 	</li>
-	<li><?php printf( __( 'Try out the <a href="%1$s">development version</a> for the latest fixes (<a href="%2$s">changelog</a>).', 'classicpress-cache' ), 'https://github.com/Mycobee/classicpress-cache', 'https://github.com/Mycobee/classicpress-cache/releases' ); ?></li>
+	<li>
+		<?php
+			echo wp_kses_post(
+				sprintf(
+					/* translators: %s is the URL for the ClassicPress Zulip. */
+					__( 'Ping <strong>@rob</strong> on the <a href="%s">ClassicPress Zulip</a>.', 'classicpress-cache' ),
+					'https://classicpress.zulipchat.com'
+				)
+			);
+		?>
+	</li>
 	</ol>
 	<h4><?php esc_html_e( 'Rate This Plugin', 'classicpress-cache' ); ?></h4>
 	<p><?php printf( __( 'Please <a href="%s">rate us</a> and give feedback.', 'classicpress-cache' ), 'https://github.com/Mycobee/classicpress-cache' ); ?></p>
