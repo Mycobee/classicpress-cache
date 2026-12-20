@@ -12,7 +12,7 @@
  */
 
 function comment_form_lockdown_message() {
-	?><p><?php _e( "Comment moderation is enabled. Your comment may take some time to appear.", 'wp-super-cache' ); ?></p><?php
+	?><p><?php _e( "Comment moderation is enabled. Your comment may take some time to appear.", 'classicpress-cache' ); ?></p><?php
 }
 if( defined( 'WPLOCKDOWN' ) && constant( 'WPLOCKDOWN' ) )
 	add_action( 'comment_form', 'comment_form_lockdown_message' );
@@ -32,20 +32,20 @@ function wp_cache_index_notice() {
 	if ( get_site_option( 'wp_super_cache_index_detected' ) == 2 ) {
 		update_site_option( 'wp_super_cache_index_detected', 3 );
 		echo "<div class='error' style='padding: 10px 10px 50px 10px'>";
-		echo "<h2>" . __( 'WP Super Cache Warning!', 'wp-super-cache' ) . '</h2>';
-		echo '<p>' . __( 'All users of this site have been logged out to refresh their login cookies.', 'wp-super-cache' ) . '</p>';
+		echo "<h2>" . __( 'ClassicPress Cache Warning!', 'classicpress-cache' ) . '</h2>';
+		echo '<p>' . __( 'All users of this site have been logged out to refresh their login cookies.', 'classicpress-cache' ) . '</p>';
 		echo '</div>';
 		return false;
 	} elseif ( get_site_option( 'wp_super_cache_index_detected' ) != 3 ) {
 		echo "<div id='wpsc-index-warning' class='error notice' style='padding: 10px 10px 50px 10px'>";
-		echo "<h2>" . __( 'WP Super Cache Warning!', 'wp-super-cache' ) . '</h2>';
-		echo '<p>' . __( 'Your server is configured to show files and directories, which may expose sensitive data such as login cookies to attackers in the cache directories. That has been fixed by adding a file named index.html to each directory. If you use simple caching, consider moving the location of the cache directory on the Advanced Settings page.', 'wp-super-cache' ) . '</p>';
+		echo "<h2>" . __( 'ClassicPress Cache Warning!', 'classicpress-cache' ) . '</h2>';
+		echo '<p>' . __( 'Your server is configured to show files and directories, which may expose sensitive data such as login cookies to attackers in the cache directories. That has been fixed by adding a file named index.html to each directory. If you use simple caching, consider moving the location of the cache directory on the Advanced Settings page.', 'classicpress-cache' ) . '</p>';
 		echo "<p><strong>";
-		_e( 'If you just installed WP Super Cache for the first time, you can dismiss this message. Otherwise, you should probably refresh the login cookies of all logged in WordPress users here by clicking the logout link below.', 'wp-super-cache' );
+		_e( 'If you just installed ClassicPress Cache for the first time, you can dismiss this message. Otherwise, you should probably refresh the login cookies of all logged in ClassicPress users here by clicking the logout link below.', 'classicpress-cache' );
 		echo "</strong></p>";
-		echo '<p>' . esc_html__( 'The logout link will log out all WordPress users on this site except you. Your authentication cookie will be updated, but you will not be logged out.', 'wp-super-cache' ) . '</p>';
-		echo '<a id="wpsc-dismiss" href="#">' . esc_html__( 'Dismiss', 'wp-super-cache' ) . '</a>';
-		echo '	| <a href="' . esc_url( wp_nonce_url( admin_url( '?action=wpsclogout' ), 'wpsc_logout' ) ) . '">' . esc_html__( 'Logout', 'wp-super-cache' ) . '</a>';
+		echo '<p>' . esc_html__( 'The logout link will log out all ClassicPress users on this site except you. Your authentication cookie will be updated, but you will not be logged out.', 'classicpress-cache' ) . '</p>';
+		echo '<a id="wpsc-dismiss" href="#">' . esc_html__( 'Dismiss', 'classicpress-cache' ) . '</a>';
+		echo '	| <a href="' . esc_url( wp_nonce_url( admin_url( '?action=wpsclogout' ), 'wpsc_logout' ) ) . '">' . esc_html__( 'Logout', 'classicpress-cache' ) . '</a>';
 		echo '</div>';
 ?>
 		<script  type='text/javascript'>
@@ -67,7 +67,7 @@ add_action( 'admin_notices', 'wp_cache_index_notice' );
 
 function wpsc_config_file_notices() {
 	global $wp_cache_config_file;
-	if ( ! isset( $_GET['page'] ) || $_GET['page'] != 'wpsupercache' ) {
+	if ( ! isset( $_GET['page'] ) || $_GET['page'] != 'classicpress-cache' ) {
 		return false;
 	}
 	$notice = get_transient( 'wpsc_config_error' );
@@ -112,7 +112,7 @@ if( get_option( 'gzipcompression' ) )
 
 function wp_cache_favorite_action( $actions ) {
 	if ( function_exists( '_deprecated_function' ) ) {
-		_deprecated_function( __FUNCTION__, 'WP Super Cache 1.6.4' );
+		_deprecated_function( __FUNCTION__, 'ClassicPress Cache 1.6.4' );
 	}
 
 	if ( false == wpsupercache_site_admin() )
@@ -121,7 +121,7 @@ function wp_cache_favorite_action( $actions ) {
 	if ( function_exists('current_user_can') && !current_user_can('manage_options') )
 		return $actions;
 
-	$actions[ wp_nonce_url( 'options-general.php?page=wpsupercache&wp_delete_cache=1&tab=contents', 'wp-cache' ) ] = array( __( 'Delete Cache', 'wp-super-cache' ), 'manage_options' );
+	$actions[ wp_nonce_url( 'options-general.php?page=classicpress-cache&wp_delete_cache=1&tab=contents', 'wp-cache' ) ] = array( __( 'Delete Cache', 'classicpress-cache' ), 'manage_options' );
 
 	return $actions;
 }
@@ -129,14 +129,14 @@ function wp_cache_favorite_action( $actions ) {
 
 function wp_cache_plugin_notice( $plugin ) {
 	global $cache_enabled;
-	if( $plugin == 'wp-super-cache/wp-cache.php' && !$cache_enabled && function_exists( 'admin_url' ) )
-		echo '<td colspan="5" class="plugin-update">' . sprintf( __( 'WP Super Cache must be configured. Go to <a href="%s">the admin page</a> to enable and configure the plugin.', 'wp-super-cache' ), admin_url( 'options-general.php?page=wpsupercache' ) ) . '</td>';
+	if( $plugin == 'classicpress-cache/wp-cache.php' && !$cache_enabled && function_exists( 'admin_url' ) )
+		echo '<td colspan="5" class="plugin-update">' . sprintf( __( 'ClassicPress Cache must be configured. Go to <a href="%s">the admin page</a> to enable and configure the plugin.', 'classicpress-cache' ), admin_url( 'options-general.php?page=classicpress-cache' ) ) . '</td>';
 }
 add_action( 'after_plugin_row', 'wp_cache_plugin_notice' );
 
 function wp_cache_plugin_actions( $links, $file ) {
-	if ( $file === 'wp-super-cache/wp-cache.php' && function_exists( 'admin_url' ) && is_array( $links ) ) {
-		$settings_link = '<a href="' . admin_url( 'options-general.php?page=wpsupercache' ) . '">' . __( 'Settings', 'wp-super-cache' ) . '</a>';
+	if ( $file === 'classicpress-cache/wp-cache.php' && function_exists( 'admin_url' ) && is_array( $links ) ) {
+		$settings_link = '<a href="' . admin_url( 'options-general.php?page=classicpress-cache' ) . '">' . __( 'Settings', 'classicpress-cache' ) . '</a>';
 		array_unshift( $links, $settings_link ); // before other links
 	}
 	return $links;
@@ -146,11 +146,11 @@ add_filter( 'plugin_action_links', 'wp_cache_plugin_actions', 10, 2 );
 function wp_cache_admin_notice() {
 	global $cache_enabled, $wp_cache_phase1_loaded;
 	if( substr( $_SERVER['PHP_SELF'], -11 ) == 'plugins.php' && !$cache_enabled && function_exists( 'admin_url' ) )
-		echo '<div class="notice notice-info"><p><strong>' . sprintf( __('WP Super Cache is disabled. Please go to the <a href="%s">plugin admin page</a> to enable caching.', 'wp-super-cache' ), admin_url( 'options-general.php?page=wpsupercache' ) ) . '</strong></p></div>';
+		echo '<div class="notice notice-info"><p><strong>' . sprintf( __('ClassicPress Cache is disabled. Please go to the <a href="%s">plugin admin page</a> to enable caching.', 'classicpress-cache' ), admin_url( 'options-general.php?page=classicpress-cache' ) ) . '</strong></p></div>';
 
 	if ( defined( 'WP_CACHE' ) && WP_CACHE == true && ( defined( 'ADVANCEDCACHEPROBLEM' ) || ( $cache_enabled && false == isset( $wp_cache_phase1_loaded ) ) ) ) {
 		if ( wp_cache_create_advanced_cache() ) {
-			echo '<div class="notice notice-error"><p>' . sprintf( __( 'Warning! WP Super Cache caching <strong>was</strong> broken but has been <strong>fixed</strong>! The script advanced-cache.php could not load wp-cache-phase1.php.<br /><br />The file %1$s/advanced-cache.php has been recreated and WPCACHEHOME fixed in your wp-config.php. Reload to hide this message.', 'wp-super-cache' ), WP_CONTENT_DIR ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . sprintf( __( 'Warning! ClassicPress Cache caching <strong>was</strong> broken but has been <strong>fixed</strong>! The script advanced-cache.php could not load wp-cache-phase1.php.<br /><br />The file %1$s/advanced-cache.php has been recreated and WPCACHEHOME fixed in your wp-config.php. Reload to hide this message.', 'classicpress-cache' ), WP_CONTENT_DIR ) . '</p></div>';
 		}
 	}
 }
@@ -171,10 +171,10 @@ function wp_cache_check_site() {
 		// Check for gzipped front page
 		if ( $front_page[ 'headers' ][ 'content-type' ] == 'application/x-gzip' ) {
 			if ( ! isset( $wp_super_cache_front_page_clear ) || $wp_super_cache_front_page_clear === 0 ) {
-				wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page is gzipped! Please clear cache!', 'wp-super-cache' ), home_url() ), sprintf( __( "Please visit %s to clear the cache as the front page of your site is now downloading!", 'wp-super-cache' ), admin_url( 'options-general.php?page=wpsupercache' ) ) );
+				wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page is gzipped! Please clear cache!', 'classicpress-cache' ), home_url() ), sprintf( __( "Please visit %s to clear the cache as the front page of your site is now downloading!", 'classicpress-cache' ), admin_url( 'options-general.php?page=classicpress-cache' ) ) );
 			} else {
 				wp_cache_clear_cache( $wpdb->blogid );
-				wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page is gzipped! Cache Cleared!', 'wp-super-cache' ), home_url() ), sprintf( __( "The cache on your blog has been cleared because the front page of your site is now downloading. Please visit %s to verify the cache has been cleared.", 'wp-super-cache' ), admin_url( 'options-general.php?page=wpsupercache' ) ) );
+				wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page is gzipped! Cache Cleared!', 'classicpress-cache' ), home_url() ), sprintf( __( "The cache on your blog has been cleared because the front page of your site is now downloading. Please visit %s to verify the cache has been cleared.", 'classicpress-cache' ), admin_url( 'options-general.php?page=classicpress-cache' ) ) );
 			}
 		}
 
@@ -184,15 +184,15 @@ function wp_cache_check_site() {
 			&& ! str_contains( $front_page['body'], $wp_super_cache_front_page_text )
 		) {
 			if ( ! isset( $wp_super_cache_front_page_clear ) || $wp_super_cache_front_page_clear === 0 ) {
-				wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page is not correct! Please clear cache!', 'wp-super-cache' ), home_url() ), sprintf( __( 'Please visit %1$s to clear the cache as the front page of your site is not correct and missing the text, "%2$s"!', 'wp-super-cache' ), admin_url( 'options-general.php?page=wpsupercache' ), $wp_super_cache_front_page_text ) );
+				wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page is not correct! Please clear cache!', 'classicpress-cache' ), home_url() ), sprintf( __( 'Please visit %1$s to clear the cache as the front page of your site is not correct and missing the text, "%2$s"!', 'classicpress-cache' ), admin_url( 'options-general.php?page=classicpress-cache' ), $wp_super_cache_front_page_text ) );
 			} else {
 				wp_cache_clear_cache( $wpdb->blogid );
-				wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page is not correct! Cache Cleared!', 'wp-super-cache' ), home_url() ), sprintf( __( 'The cache on your blog has been cleared because the front page of your site is missing the text "%2$s". Please visit %1$s to verify the cache has been cleared.', 'wp-super-cache' ), admin_url( 'options-general.php?page=wpsupercache' ), $wp_super_cache_front_page_text ) );
+				wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page is not correct! Cache Cleared!', 'classicpress-cache' ), home_url() ), sprintf( __( 'The cache on your blog has been cleared because the front page of your site is missing the text "%2$s". Please visit %1$s to verify the cache has been cleared.', 'classicpress-cache' ), admin_url( 'options-general.php?page=classicpress-cache' ), $wp_super_cache_front_page_text ) );
 			}
 		}
 	}
 	if ( isset( $wp_super_cache_front_page_notification ) && $wp_super_cache_front_page_notification == 1 ) {
-		wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page check!', 'wp-super-cache' ), home_url() ), sprintf( __( "WP Super Cache has checked the front page of your blog. Please visit %s if you would like to disable this.", 'wp-super-cache' ) . "\n\n", admin_url( 'options-general.php?page=wpsupercache' ) ) );
+		wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Front page check!', 'classicpress-cache' ), home_url() ), sprintf( __( "ClassicPress Cache has checked the front page of your blog. Please visit %s if you would like to disable this.", 'classicpress-cache' ) . "\n\n", admin_url( 'options-general.php?page=classicpress-cache' ) ) );
 	}
 
 	if ( !wp_next_scheduled( 'wp_cache_check_site_hook' ) ) {
