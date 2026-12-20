@@ -1,17 +1,17 @@
-# Classic Cache: status
+# ClassicPress Cache: status
 
 Last update: 2026-12-01.
 
-Classic Cache is a fork of WP Super Cache 3.1.5 for ClassicPress.
+ClassicPress Cache is a fork of WP Super Cache 3.1.5 for ClassicPress.
 It removes the Jetpack and Jetpack Boost code, fixes ClassicPress compatibility, and changes the names that people see.
 
 ## Where we are
 
 | Step | PR | State |
 |---|---|---|
-| 1. Remove Jetpack and Boost | [#1](https://github.com/Mycobee/classic-cache/pull/1) | Merged |
-| 2. ClassicPress compatibility and tests | [#2](https://github.com/Mycobee/classic-cache/pull/2) | Draft, in review |
-| 3. Rebrand to Classic Cache | [#3](https://github.com/Mycobee/classic-cache/pull/3) | Draft, in review. Builds on #2 |
+| 1. Remove Jetpack and Boost | [#1](https://github.com/Mycobee/classicpress-cache/pull/1) | Merged |
+| 2. ClassicPress compatibility and tests | [#2](https://github.com/Mycobee/classicpress-cache/pull/2) | Draft, in review |
+| 3. Rebrand to ClassicPress Cache | [#3](https://github.com/Mycobee/classicpress-cache/pull/3) | Draft, in review. Builds on #2 |
 | 4. Packaging and release | Not started | |
 | 5. Trial on one site | Not started | |
 | 6. Automate upstream updates | Not started | |
