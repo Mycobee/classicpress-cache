@@ -4,7 +4,7 @@
 
 function wpsc_preload_notification_scripts() {
 	if (
-		isset( $_GET['page'] ) && $_GET['page'] === 'wpsupercache' &&
+		isset( $_GET['page'] ) && $_GET['page'] === 'classicpress-cache' &&
 		isset( $_GET['tab'] ) && $_GET['tab'] === 'preload'
 	) {
 		wp_enqueue_script(

@@ -17,21 +17,21 @@ function wp_super_cache_wptouch_admin() {
 	$id = 'wptouch-section';
 	?>
 		<fieldset id="<?php echo $id; ?>" class="options">
-		<h4><?php _e( 'WPTouch', 'wp-super-cache' ); ?></h4>
+		<h4><?php _e( 'WPTouch', 'classicpress-cache' ); ?></h4>
 		<form name="wp_manager" action="" method="post">
-		<label><input type="radio" name="cache_wptouch" value="1" <?php if ( $cache_wptouch ) { echo 'checked="checked" '; } ?>/> <?php _e( 'Enabled', 'wp-super-cache' ); ?></label>
-		<label><input type="radio" name="cache_wptouch" value="0" <?php if ( ! $cache_wptouch ) { echo 'checked="checked" '; } ?>/> <?php _e( 'Disabled', 'wp-super-cache' ); ?></label>
+		<label><input type="radio" name="cache_wptouch" value="1" <?php if ( $cache_wptouch ) { echo 'checked="checked" '; } ?>/> <?php _e( 'Enabled', 'classicpress-cache' ); ?></label>
+		<label><input type="radio" name="cache_wptouch" value="0" <?php if ( ! $cache_wptouch ) { echo 'checked="checked" '; } ?>/> <?php _e( 'Disabled', 'classicpress-cache' ); ?></label>
 	<?php
-	echo '<p>' . __( 'Provides support for <a href="https://wordpress.org/plugins/wptouch/">WPTouch</a> mobile theme and plugin.', 'wp-super-cache' ) . '</p>';
+	echo '<p>' . __( 'Provides support for <a href="https://wordpress.org/plugins/wptouch/">WPTouch</a> mobile theme and plugin.', 'classicpress-cache' ) . '</p>';
 	if ( isset( $changed ) && $changed ) {
 		if ( $cache_wptouch ) {
-			$status = __( 'enabled', 'wp-super-cache' );
+			$status = __( 'enabled', 'classicpress-cache' );
 		} else {
-			$status = __( 'disabled', 'wp-super-cache' );
+			$status = __( 'disabled', 'classicpress-cache' );
 		}
-		echo '<p><strong>' . sprintf( __( 'WPTouch support is now %s', 'wp-super-cache' ), $status ) . '</strong></p>';
+		echo '<p><strong>' . sprintf( __( 'WPTouch support is now %s', 'classicpress-cache' ), $status ) . '</strong></p>';
 	}
-	echo '<div class="submit"><input class="button-primary" ' . SUBMITDISABLED . 'type="submit" value="' . __( 'Update', 'wp-super-cache' ) . '" /></div>';
+	echo '<div class="submit"><input class="button-primary" ' . SUBMITDISABLED . 'type="submit" value="' . __( 'Update', 'classicpress-cache' ) . '" /></div>';
 	wp_nonce_field( 'wp-cache' );
 	?>
 	</form>
@@ -43,7 +43,7 @@ add_cacheaction( 'cache_admin_page', 'wp_super_cache_wptouch_admin' );
 function wp_super_cache_wptouch_notice() {
 	global $cache_enabled;
 	if ( $cache_enabled ) {
-		echo '<div class="error"><p><strong>' . __( 'WPTouch plugin detected! Please go to the Supercache plugins page and enable the WPTouch helper plugin.', 'wp-super-cache' ) . '</strong></p></div>';
+		echo '<div class="error"><p><strong>' . __( 'WPTouch plugin detected! Please go to the Supercache plugins page and enable the WPTouch helper plugin.', 'classicpress-cache' ) . '</strong></p></div>';
 	}
 }
 function wp_super_cache_wptouch_exists() {
@@ -57,7 +57,7 @@ function wp_super_cache_wptouch_exists() {
 	}
 }
 
-if ( isset( $_GET['page'] ) && 'wpsupercache' === $_GET['page'] ) {
+if ( isset( $_GET['page'] ) && 'classicpress-cache' === $_GET['page'] ) {
 	add_cacheaction( 'add_cacheaction', 'wp_super_cache_wptouch_exists' );
 }
 
@@ -134,8 +134,8 @@ function wpsc_wptouch_list( $list ) {
 	$list['wptouch'] = array(
 		'key'   => 'wptouch',
 		'url'   => 'https://wordpress.org/plugins/wptouch/',
-		'title' => __( 'WPTouch', 'wp-super-cache' ),
-		'desc'  => __( 'Provides support for WPTouch mobile theme and plugin.', 'wp-super-cache' ),
+		'title' => __( 'WPTouch', 'classicpress-cache' ),
+		'desc'  => __( 'Provides support for WPTouch mobile theme and plugin.', 'classicpress-cache' ),
 	);
 	return $list;
 }
