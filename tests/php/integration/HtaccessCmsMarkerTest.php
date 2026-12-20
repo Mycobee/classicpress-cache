@@ -35,8 +35,10 @@ class HtaccessCmsMarkerTest extends WP_UnitTestCase {
 
 	public function tear_down() {
 		unset( $GLOBALS['htaccess_path'] );
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
-		@unlink( $this->dir . '.htaccess' );
+		if ( file_exists( $this->dir . '.htaccess' ) ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+			unlink( $this->dir . '.htaccess' );
+		}
 		rmdir( $this->dir );
 		parent::tear_down();
 	}
