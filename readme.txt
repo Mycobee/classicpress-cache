@@ -2,7 +2,7 @@
 Tags: performance, caching, cache, classicpress
 Requires PHP: 7.4
 Requires CP: 2.0
-Stable tag: 3.1.5
+Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,6 +12,7 @@ A fast static page cache for ClassicPress. A fork of WP Super Cache.
 ClassicPress Cache is a fork of [WP Super Cache](https://github.com/Automattic/wp-super-cache) by Automattic and Donncha Ó Caoimh, made for ClassicPress.
 It removes the Jetpack and Jetpack Boost integration and promotions, and fixes ClassicPress compatibility.
 Internal names, settings and cache files are the same as in WP Super Cache.
+This version is based on WP Super Cache 3.1.5.
 
 This plugin generates static html files from your dynamic ClassicPress blog.  After a html file is generated your webserver will serve that file instead of processing the comparatively heavier and more expensive ClassicPress PHP scripts.
 

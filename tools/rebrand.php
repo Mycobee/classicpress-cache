@@ -17,6 +17,7 @@
 
 const NEW_NAME    = 'ClassicPress Cache';
 const NEW_SLUG    = 'classicpress-cache';
+const VERSION     = '0.1.0';
 const REPO_URL    = 'https://github.com/Mycobee/classicpress-cache';
 const README_URL  = REPO_URL . '/blob/classicpress/readme.txt';
 const AUTHOR      = 'Rob Stringer';
@@ -71,6 +72,7 @@ main();
 function main() {
 	chdir( dirname( __DIR__ ) );
 	refuse_if_already_rebranded();
+	upstream_version(); // Read it before rewrite_plugin_header() replaces it.
 	delete_upstream_files();
 	remove_logos();
 	foreach ( code_files() as $file ) {
@@ -152,6 +154,7 @@ function rewrite_plugin_header() {
 		'Plugin Name' => NEW_NAME,
 		'Plugin URI'  => REPO_URL,
 		'Description' => DESCRIPTION,
+		'Version'     => VERSION,
 		'Author'      => AUTHOR,
 		'Author URI'  => AUTHOR_URI,
 	);
@@ -351,6 +354,7 @@ function rewrite_readme() {
 			NEW_NAME . ' is a fork of [WP Super Cache](https://github.com/Automattic/wp-super-cache) by Automattic and Donncha Ó Caoimh, made for ClassicPress.',
 			'It removes the Jetpack and Jetpack Boost integration and promotions, and fixes ClassicPress compatibility.',
 			'Internal names, settings and cache files are the same as in WP Super Cache.',
+			'This version is based on WP Super Cache ' . upstream_version() . '.',
 			'',
 			'',
 		)
@@ -365,7 +369,23 @@ function rewrite_readme() {
 
 function write_github_readme() {
 	$template = read_file( 'tools/rebrand/README.md' );
-	write_file( 'README.md', str_replace( '{{VERSION}}', plugin_version(), $template ) );
+	$readme   = str_replace(
+		array( '{{VERSION}}', '{{UPSTREAM_VERSION}}' ),
+		array( plugin_version(), upstream_version() ),
+		$template
+	);
+	write_file( 'README.md', $readme );
+}
+
+/**
+ * The WP Super Cache version that this fork is based on, read from the header before the rebrand changes it.
+ */
+function upstream_version() {
+	static $version = null;
+	if ( null === $version ) {
+		$version = plugin_version();
+	}
+	return $version;
 }
 
 /**

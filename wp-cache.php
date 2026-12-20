@@ -3,7 +3,7 @@
  * Plugin Name: ClassicPress Cache
  * Plugin URI: https://github.com/Mycobee/classicpress-cache
  * Description: A fast static page cache for ClassicPress. A fork of WP Super Cache.
- * Version: 3.1.5
+ * Version: 0.1.0
  * Author: Rob Stringer
  * Author URI: https://github.com/Mycobee
  * License: GPL2+

@@ -6,7 +6,7 @@ ClassicPress Cache is a fork of [WP Super Cache](https://github.com/Automattic/w
 It removes the Jetpack and Jetpack Boost integration and promotions, and fixes ClassicPress compatibility.
 Internal names, settings and cache files are the same as in WP Super Cache.
 
-Version: {{VERSION}}
+Version: {{VERSION}}, based on WP Super Cache {{UPSTREAM_VERSION}}.
 
 ## Install
 
